@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+:root {
+    /* Electric Orchid Light Mode Specification */
+    /* NO WHITE (#FFFFFF), NO BLACK (#000000), NO BLUE, NO GREEN */
+
+    --primary: #8B5CF6;
+    --primary-light: #F5F3FF;
+    --secondary: #D946EF;
+    --secondary-light: #FDF2F8;
+    --highlight: #E11D48;
+    --highlight-light: #FFF1F2;
+    --extra: #9333EA;
+    --extra-light: #FAF5FF;
+
+    /* New Vibrant Tokens for Multi-Color effects */
+    --vibrant-amber: #F59E0B;
+    --vibrant-emerald: #10B981;
+    --vibrant-indigo: #6366F1;
+    --vibrant-rose: #F43F5E;
+    --vibrant-cyan: #06B6D4;
+
+    --layout-bg: #FFF1F2;
+    --surface: #FDF4FF;
+    --accent: #FAE8FF;
+    --text-main: #4C0519;
+
+    /* Typography Architecture */
+    --font-base-size: 16px;
+    --font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+@layer base {
+    html {
+        font-size: var(--font-base-size);
+        color: var(--text-main);
+    }
+
+    body {
+        margin: 0;
+        font-family: var(--font-family);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background-color: var(--layout-bg);
+        color: var(--text-main);
+        transition: background-color 0.5s ease;
+    }
+
+    /* Interactive Elements Global Styling */
+    button {
+        transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+    input {
+        transition: all 0.2s ease;
+    }
+
+    input:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px var(--secondary);
+    }
+}
+
+/* Orchid Card Architecture */
+.orchid-card {
+    background-color: var(--surface);
+    border: 1px solid var(--accent);
+    box-shadow: 0 10px 40px -10px rgba(217, 70, 239, 0.2);
+}
+
+/* Typography Helpers */
+.label-caps {
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+}
+
+.heading-black {
+    font-weight: 900;
+    letter-spacing: -0.05em;
+}
+
+.profile-gradient {
+    background: linear-gradient(135deg, #7C3AED, #F43F5E);
+}
+
+/* Card Themes */
+/* Multi-Color Card Themes */
+.card-violet {
+    background: linear-gradient(135deg, var(--primary-light) 0%, #EDE9FE 100%);
+    border-color: #DDD6FE;
+    box-shadow: 0 20px 40px -15px rgba(139, 92, 246, 0.2);
+}
+
+.card-violet:hover {
+    background: linear-gradient(135deg, #EDE9FE 0%, #DDD6FE 100%);
+    transform: translateY(-10px) scale(1.02);
+}
+
+.card-magenta {
+    background: linear-gradient(135deg, var(--secondary-light) 0%, #FAE8FF 100%);
+    border-color: #F5D0FE;
+    box-shadow: 0 20px 40px -15px rgba(217, 70, 239, 0.2);
+}
+
+.card-magenta:hover {
+    background: linear-gradient(135deg, #FAE8FF 0%, #F5D0FE 100%);
+    transform: translateY(-10px) scale(1.02);
+}
+
+.card-rose {
+    background: linear-gradient(135deg, var(--highlight-light) 0%, #FFE4E6 100%);
+    border-color: #FECDD3;
+    box-shadow: 0 20px 40px -15px rgba(225, 29, 72, 0.2);
+}
+
+.card-rose:hover {
+    background: linear-gradient(135deg, #FFE4E6 0%, #FECDD3 100%);
+    transform: translateY(-10px) scale(1.02);
+}
+
+.card-amber {
+    background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+    border-color: #FDE68A;
+    box-shadow: 0 20px 40px -15px rgba(245, 158, 11, 0.2);
+}
+
+.card-amber:hover {
+    background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+    transform: translateY(-10px) scale(1.02);
+}
+
+/* Glass Overlay for multi-color feel */
+.card-glass-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+@keyframes multi-glow {
+    0% {
+        box-shadow: 0 0 20px rgba(139, 92, 246, 0.2), 0 0 40px rgba(217, 70, 239, 0.1);
+    }
+
+    50% {
+        box-shadow: 0 0 30px rgba(217, 70, 239, 0.3), 0 0 60px rgba(225, 29, 72, 0.2);
+    }
+
+    100% {
+        box-shadow: 0 0 20px rgba(139, 92, 246, 0.2), 0 0 40px rgba(217, 70, 239, 0.1);
+    }
+}
+
+.card-multi-glow:hover {
+    animation: multi-glow 3s infinite alternate;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-150%) skewX(-25deg);
+    }
+
+    100% {
+        transform: translateX(150%) skewX(-25deg);
+    }
+}
+
+.card-shimmer-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.4),
+            transparent);
+    animation: shimmer 2s infinite;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.group:hover .card-shimmer-overlay {
+    opacity: 1;
+}
+
+/* Premium Login Styles */
+.login-split-gradient {
+    background: linear-gradient(135deg, #4C0519 0%, #8B5CF6 50%, #D946EF 100%);
+}
+
+.login-glass-card {
+    background: rgba(253, 244, 255, 0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 25px 50px -12px rgba(139, 92, 246, 0.25);
+}
+
+.login-input {
+    background: white;
+    border: 1px solid var(--accent);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.login-input:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 4px rgba(217, 70, 239, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #cbd5e1;
+}
