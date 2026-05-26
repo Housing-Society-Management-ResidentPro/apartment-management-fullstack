@@ -22,7 +22,7 @@ export default function BillingPage() {
 
     const handleRazorpayPayment = async (bill) => {
         const options = {
-            key: "rzp_test_SJ9Pibefju3k7J",
+            key: "your razor pay key",
             amount: bill.amount * 100,
             currency: "INR",
             name: "ResidentPro",
